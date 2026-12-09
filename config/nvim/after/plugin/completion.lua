@@ -8,6 +8,15 @@ local pilot = require("local.pilot").setup({
 })
 require("copilot_cmp").setup()
 
+-- copilot-cmp is unmaintained and calls the deprecated client.is_stopped()
+-- (removed in Nvim 0.13). Same check, using the method form.
+require("copilot_cmp.source").is_available = function(self)
+  if self.client:is_stopped() then
+    return false
+  end
+  return next(vim.lsp.get_clients({ bufnr = vim.api.nvim_get_current_buf(), id = self.client.id })) ~= nil
+end
+
 local cmp = require('cmp')
 local cmp_select = { behavior = cmp.SelectBehavior.Select }
 local copilot = require('copilot.suggestion')
