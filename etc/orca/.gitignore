@@ -1,0 +1,5 @@
+# Orca also keeps generated, per-machine files in ~/.orca
+*
+!.gitignore
+!settings.json
+!keybindings.json
