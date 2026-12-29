@@ -21,6 +21,13 @@ make update     # git pull + relink all
 - `config/%` → `~/.config/%` (XDG configs)
 - `bin/%` → `~/bin/%` (scripts)
 
+**Adding a tool's config:**
+- Reads `~/.config/<tool>` (XDG) → put it in `config/<tool>`
+- Reads `~/.<tool>` (file or folder) → put it in `etc/<tool>`, without the leading dot
+- Use the location the tool reads by default. Don't add a Makefile target; the `%` rules link new entries on `make all`.
+- If the tool also writes generated or per-machine files into a linked folder, add a `.gitignore` there that allows only the shared files (see `etc/orca/.gitignore`).
+- If a real file or folder already exists at the target, move it into the repo (or aside) before running `make`. Otherwise `make` may skip it, overwrite the file, or put the link inside the folder.
+
 ## Key Architecture
 
 ### ZSH Plugin System
